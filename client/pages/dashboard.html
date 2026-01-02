@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMD - Sistema Principal</title>
+    
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+
+    <link rel="stylesheet" href="../assets/css/icons.css">
+</head>
+<body>
+    <div class="sidebar">
+    <div class="logo">
+        <img src="../assets/img/simd-logo.png" alt="SIMD Logo" class="logo-img">
+        <h2>SIMD</h2>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#dashboard" class="active"><i class="fa-solid fa-chart-column"></i>&ThickSpace;Dashboard</a></li>
+            <li><a href="#saldo"><i class="fa-solid fa-money-bill-wave"></i>&ThickSpace;Saldo</a></li>
+            <li><a href="#recarga"><i class="fa-solid fa-arrows-rotate"></i>&ThickSpace;Recarga</a></li>
+            <li><a href="#cartao"><i class="fa-solid fa-credit-card"></i>&ThickSpace;Cartão Digital</a></li>
+            <li><a href="#historico"><i class="fa-solid fa-chart-line"></i>&ThickSpace;Histórico</a></li>
+            <li><a href="#perfil"><i class="fa-solid fa-user"></i>&ThickSpace;Perfil</a></li>
+            <li><a href="login.html"><i class="fa-solid fa-door-open"></i>&ThickSpace;Sair</a></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="main-content">
+    <section id="dashboard" class="section active">
+        <header>
+            <h1>Dashboard</h1>
+            <p>Bem-vindo ao seu painel de controle do SIMD</p>
+        </header>
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Saldo Atual</h3>
+                <div class="saldo-amount">R$ 25,50</div>
+                <p>Última atualização: 29/12/2025</p>
+            </div>
+
+            <div class="card">
+                <h3>Cartão Digital</h3>
+                <div class="cartao">
+                    <div class="cartao-header">
+                        <span class="cartao-logo">SIMD</span>
+                        <span class="cartao-chip"><i class="fa-solid fa-credit-card"></i></span>
+                    </div>
+                    <p class="cartao-numero">1234 5678 9012 3456</p>
+                    <div class="cartao-footer">
+                        <span>Validade: 12/28</span>
+                        <span>CVV: ***</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Últimas Transações</h3>
+                <ul class="transacoes">
+                    <li><span class="transacao-icon"><i class="fa-solid fa-bus"></i></span> Ônibus - R$ 4,50 <span class="transacao-data">28/12/2025</span></li>
+                    <li><span class="transacao-icon"><i class="fa-solid fa-money-bill-wave"></i></span> Recarga - R$ 20,00 <span class="transacao-data">27/12/2025</span></li>
+                    <li><span class="transacao-icon"><i class="fa-solid fa-bus"></i></span> Ônibus - R$ 4,50 <span class="transacao-data">26/12/2025</span></li>
+                    <li><span class="transacao-icon"><i class="fa-solid fa-bus"></i></span> Ônibus - R$ 4,50 <span class="transacao-data">25/12/2025</span></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Status do Cartão</h3>
+                <div class="status ativo">
+                    <span class="status-icon"><i class="fa-solid fa-circle-check"></i></span>
+                    Cartão Ativo
+                </div>
+                <p>Próxima renovação: 01/01/2026</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="saldo" class="section">
+        <header>
+            <h1>Saldo</h1>
+            <p>Gerencie seu saldo do cartão de transporte</p>
+        </header>
+        <div class="saldo-container">
+            <div class="card saldo-card">
+                <h3>Saldo Disponível</h3>
+                <div class="saldo-amount large">R$ 25,50</div>
+                <div class="saldo-actions">
+                    <button class="btn-secondary">Ver Extrato</button>
+                    <button class="btn-primary">Fazer Recarga</button>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Histórico de Saldos</h3>
+                <ul class="saldo-history">
+                    <li>29/12/2025 - R$ 25,50</li>
+                    <li>27/12/2025 - R$ 10,00</li>
+                    <li>26/12/2025 - R$ 14,50</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="recarga" class="section">
+        <header>
+            <h1>Recarga</h1>
+            <p>Adicione crédito ao seu cartão</p>
+        </header>
+        <div class="recarga-container">
+            <div class="card">
+                <h3>Opções de Recarga</h3>
+                <div class="recarga-options">
+                    <div class="option">R$ 10,00</div>
+                    <div class="option">R$ 20,00</div>
+                    <div class="option">R$ 30,00</div>
+                    <div class="option">R$ 50,00</div>
+                    <div class="option custom">Valor Personalizado</div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Métodos de Pagamento</h3>
+                <div class="pagamento-methods">
+                    <div class="method"><i class="fa-solid fa-credit-card"></i> Cartão de Crédito</div>
+                    <div class="method"><i class="fa-solid fa-mobile-screen-button"></i> PIX</div>
+                    <div class="method"><i class="fa-solid fa-building-columns"></i> Transferência</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cartao" class="section">
+        <header>
+            <h1>Cartão Digital</h1>
+            <p>Visualize e gerencie seu cartão virtual</p>
+        </header>
+        <div class="cartao-container">
+            <div class="card cartao-digital">
+                <div class="cartao">
+                    <div class="cartao-header">
+                        <span class="cartao-logo">SIMD</span>
+                        <span class="cartao-chip"><i class="fa-solid fa-credit-card"></i></span>
+                    </div>
+                    <p class="cartao-numero">1234 5678 9012 3456</p>
+                    <div class="cartao-footer">
+                        <span>Validade: 12/28</span>
+                        <span>CVV: 123</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Ações do Cartão</h3>
+                <div class="cartao-actions">
+                    <button class="btn-secondary">Bloquear Cartão</button>
+                    <button class="btn-secondary">Renovar Cartão</button>
+                    <button class="btn-primary">Compartilhar QR Code</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="historico" class="section">
+        <header>
+            <h1>Histórico</h1>
+            <p>Veja todas as suas transações</p>
+        </header>
+        <div class="historico-container">
+            <div class="card">
+                <h3>Transações Recentes</h3>
+                <div class="transacao-filters">
+                    <button class="filter active">Todas</button>
+                    <button class="filter">Viagens</button>
+                    <button class="filter">Recargas</button>
+                </div>
+                <ul class="transacoes full">
+                    <li><span class="transacao-icon"><i class="fa-solid fa-bus"></i></span> Ônibus Linha 123 - Terminal Central <span class="transacao-valor">-R$ 4,50</span> <span class="transacao-data">28/12/2025 14:30</span></li>
+                    <li><span class="transacao-icon"><i class="fa-solid fa-money-bill-wave"></i></span> Recarga via PIX <span class="transacao-valor">+R$ 20,00</span> <span class="transacao-data">27/12/2025 10:15</span></li>
+                    <li><span class="transacao-icon"><i class="fa-solid fa-bus"></i></span> Ônibus Linha 456 - Shopping Plaza <span class="transacao-valor">-R$ 4,50</span> <span class="transacao-data">26/12/2025 16:45</span></li>
+                    <li><span class="transacao-icon"><i class="fa-solid fa-bus"></i></span> Ônibus Linha 789 - Universidade <span class="transacao-valor">-R$ 4,50</span> <span class="transacao-data">25/12/2025 08:20</span></li>
+                    <li><span class="transacao-icon"><i class="fa-solid fa-money-bill-wave"></i></span> Recarga via Cartão <span class="transacao-valor">+R$ 15,00</span> <span class="transacao-data">24/12/2025 12:00</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="perfil" class="section">
+        <header>
+            <h1>Perfil</h1>
+            <p>Gerencie suas informações pessoais</p>
+        </header>
+        <div class="perfil-container">
+            <div class="card">
+                <h3>Informações Pessoais</h3>
+                <div class="perfil-info">
+                    <p><strong>Nome:</strong> João Silva</p>
+                    <p><strong>E-mail:</strong> joao.silva@email.com</p>
+                    <p><strong>CPF:</strong> 123.456.789-00</p>
+                    <p><strong>Data de Cadastro:</strong> 01/01/2025</p>
+                </div>
+                <div class="perfil-actions">
+                    <button class="btn-secondary">Editar Perfil</button>
+                    <button class="btn-secondary">Alterar Senha</button>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Preferências</h3>
+                <div class="preferencias">
+                    <label><input type="checkbox" checked> Notificações por e-mail</label>
+                    <label><input type="checkbox" checked> Alertas de saldo baixo</label>
+                    <label><input type="checkbox"> Receber promoções</label>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

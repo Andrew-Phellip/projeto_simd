@@ -1,0 +1,447 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f0f8ff 0%, #e0f7ff 100%);
+    color: #003366;
+    display: flex;
+    overflow-x: hidden;
+}
+
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #0066cc 0%, #004499 100%);
+    color: white;
+    padding: 30px 20px;
+    height: 100vh;
+    position: fixed;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.logo-img {
+    width: 80px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+.sidebar h2 {
+    margin: 0;
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar nav ul li {
+    margin-bottom: 5px;
+}
+
+.sidebar nav ul li a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.sidebar nav ul li a:hover,
+.sidebar nav ul li a.active {
+    background: rgba(255,255,255,0.2);
+    transform: translateX(5px);
+}
+
+.main-content {
+    margin-left: 280px;
+    padding: 30px;
+    width: calc(100% - 280px);
+    min-height: 100vh;
+}
+
+.section {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.section:target {
+    display: block;
+}
+
+#dashboard:target ~ .section:not(#dashboard),
+#saldo:target ~ .section:not(#saldo),
+#recarga:target ~ .section:not(#recarga),
+#cartao:target ~ .section:not(#cartao),
+#historico:target ~ .section:not(#historico),
+#perfil:target ~ .section:not(#perfil) {
+    display: none;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #0066cc;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #0066cc;
+    font-weight: 600;
+    font-size: 1.3em;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.saldo-amount {
+    font-size: 2em;
+    font-weight: 700;
+    color: #004499;
+    margin: 10px 0;
+}
+
+.saldo-amount.large {
+    font-size: 3em;
+}
+
+.cartao {
+    background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cartao::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: shimmer 3s infinite;
+}
+
+.cartao-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.cartao-logo {
+    font-size: 1.2em;
+    font-weight: 700;
+}
+
+.cartao-chip {
+    font-size: 1.5em;
+}
+
+.cartao-numero {
+    font-size: 1.2em;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin: 15px 0;
+}
+
+.cartao-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+}
+
+.transacoes {
+    list-style: none;
+    padding: 0;
+}
+
+.transacoes li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.transacao-icon {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.transacao-data {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.status.ativo {
+    background: #e8f5e8;
+    color: #2e7d32;
+}
+
+.status-icon {
+    margin-right: 8px;
+}
+
+.saldo-container,
+.recarga-container,
+.cartao-container,
+.historico-container,
+.perfil-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+}
+
+.saldo-actions,
+.cartao-actions,
+.perfil-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #0066cc, #004499);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+}
+
+.btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #e0e0e0;
+    transform: translateY(-1px);
+}
+
+.saldo-history {
+    list-style: none;
+    padding: 0;
+}
+
+.saldo-history li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.recarga-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 15px;
+}
+
+.option {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.option:hover {
+    background: #0066cc;
+    color: white;
+    transform: scale(1.05);
+}
+
+.option.custom {
+    grid-column: span 2;
+}
+
+.pagamento-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.method {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.method:hover {
+    border-color: #0066cc;
+    background: #f0f8ff;
+}
+
+.cartao-digital {
+    display: flex;
+    justify-content: center;
+}
+
+.transacao-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter.active {
+    background: #0066cc;
+    color: white;
+    border-color: #0066cc;
+}
+
+.transacoes.full li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.transacao-valor {
+    font-weight: 600;
+    color: #004499;
+}
+
+.perfil-info p {
+    margin: 8px 0;
+}
+
+.preferencias {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.preferencias label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 250px;
+    }
+    .main-content {
+        margin-left: 250px;
+        width: calc(100% - 250px);
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 20px;
+    }
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+    .dashboard-grid,
+    .saldo-container,
+    .recarga-container,
+    .cartao-container,
+    .historico-container,
+    .perfil-container {
+        grid-template-columns: 1fr;
+    }
+    header h1 {
+        font-size: 2em;
+    }
+    .saldo-actions,
+    .cartao-actions,
+    .perfil-actions {
+        flex-direction: column;
+    }
+}
