@@ -80,18 +80,10 @@ body {
     animation: fadeIn 0.5s ease-in-out;
 }
 
-.section:target {
+.section.active {
     display: block;
 }
 
-#dashboard:target ~ .section:not(#dashboard),
-#saldo:target ~ .section:not(#saldo),
-#recarga:target ~ .section:not(#recarga),
-#cartao:target ~ .section:not(#cartao),
-#historico:target ~ .section:not(#historico),
-#perfil:target ~ .section:not(#perfil) {
-    display: none;
-}
 
 header h1 {
     font-size: 2.5em;
